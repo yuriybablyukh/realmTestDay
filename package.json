@@ -1,0 +1,25 @@
+{
+  "name": "markdoc-site-generator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Realm competitor - Markdown to website generator with live editing",
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "dev:server": "pnpm --filter ./apps/server dev",
+    "dev:client": "pnpm --filter ./apps/client dev",
+    "build": "pnpm --filter ./apps/server build && pnpm --filter ./apps/client build",
+    "start": "pnpm --filter ./apps/server start:prod"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3"
+  }
+}
+
