@@ -66,7 +66,9 @@ export class ContentService {
       }
     } catch (error) {
       console.error(`[ContentService] Error accessing markdown directory: ${markdownDir}`, error);
-      throw new Error(`Cannot access markdown directory: ${markdownDir}. Make sure the directory exists.`);
+      throw new Error(
+        `Cannot access markdown directory: ${markdownDir}. Make sure the directory exists.`
+      );
     }
 
     // 2. Start building the tree
@@ -98,7 +100,6 @@ export class ContentService {
       // Filter out nulls (non-md files) and empty folders, then sort
       const validNodes = nodes.filter((node): node is FolderNode => node !== null);
       return this.sortNodes(validNodes);
-
     } catch (error) {
       console.error(`[ContentService] Error reading directory ${currentDir}:`, error);
       return [];
@@ -108,11 +109,15 @@ export class ContentService {
   /**
    * Handles File Logic: Parsing and Stats
    */
-  private async processFile(entry: any, fullPath: string, relativePath: string): Promise<FolderNode | null> {
+  private async processFile(
+    entry: any,
+    fullPath: string,
+    relativePath: string
+  ): Promise<FolderNode | null> {
     try {
       const [stats, parsed] = await Promise.all([
         fs.stat(fullPath),
-        this.markdocService.parseMarkdown(fullPath)
+        this.markdocService.parseMarkdown(fullPath),
       ]);
 
       return {
@@ -131,7 +136,12 @@ export class ContentService {
   /**
    * Handles Directory Logic: Recursion and Index detection
    */
-  private async processDirectory(entry: any, fullPath: string, rootDir: string, relativePath: string): Promise<FolderNode | null> {
+  private async processDirectory(
+    entry: any,
+    fullPath: string,
+    rootDir: string,
+    relativePath: string
+  ): Promise<FolderNode | null> {
     const children = await this.generateTree(fullPath, rootDir);
 
     // If folder is empty or contains no valid markdown children, exclude it

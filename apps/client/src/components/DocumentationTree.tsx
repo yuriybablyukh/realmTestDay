@@ -165,7 +165,7 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
 
     if (node && node.data?.path) {
       // Encode path segments for URL
-      const pathSegments = node.data.path.split('/').map((seg:string) => encodeURIComponent(seg));
+      const pathSegments = node.data.path.split('/').map((seg: string) => encodeURIComponent(seg));
       const route = `/page/${pathSegments.join('/')}`;
       console.log('[DocumentationTree] Navigating to:', route);
       navigate(route);
@@ -192,8 +192,10 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
       <div className="documentation-tree-node">
         <span className="documentation-tree-label">{node.label}</span>
         {isFolder && hasIndex && (
-          <span className="documentation-tree-index-indicator" title="Click to open index file">
-          </span>
+          <span
+            className="documentation-tree-index-indicator"
+            title="Click to open index file"
+          ></span>
         )}
       </div>
     );

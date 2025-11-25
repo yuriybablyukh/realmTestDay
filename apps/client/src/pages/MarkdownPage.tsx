@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import MarkdownRenderer from '../components/MarkdownRenderer';
+import { Button } from 'primereact/button';
 
 interface ParsedMarkdown {
   content: string;
@@ -58,9 +59,7 @@ export default function MarkdownPage() {
 
       // Encode the path properly for URL - split by '/' and encode each segment
 
-      const updatedPath = filePath.endsWith('.md') 
-        ? filePath 
-        : `${filePath}.md`;
+      const updatedPath = filePath.endsWith('.md') ? filePath : `${filePath}.md`;
 
       const encodedPath = updatedPath
         .split('/')
@@ -104,7 +103,9 @@ export default function MarkdownPage() {
       <div>
         <h1>Error</h1>
         <p>{error}</p>
-        <button onClick={() => navigate('/')}>Go Home</button>
+        <Button severity="secondary" className="p-2" onClick={() => navigate('/')}>
+          Go Home
+        </Button>
       </div>
     );
   }

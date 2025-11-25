@@ -13,6 +13,9 @@ importers:
       highlight.js:
         specifier: ^11.9.0
         version: 11.11.1
+      primeflex:
+        specifier: ^4.0.0
+        version: 4.0.0
       primeicons:
         specifier: ^7.0.0
         version: 7.0.0
@@ -1461,6 +1464,12 @@ packages:
       }
     engines: { node: ^10 || ^12 || >=14 }
 
+  primeflex@4.0.0:
+    resolution:
+      {
+        integrity: sha512-UOEZCRjR36+sm5bUpDhS1xbA068l9VC6y1aTNVqQPtXuKIdPTqAWHRUxj3mKAoPrQ9W373ooJJMgNVXfiaw04g==,
+      }
+
   primeicons@7.0.0:
     resolution:
       {
@@ -2808,6 +2817,8 @@ snapshots:
       nanoid: 3.3.11
       picocolors: 1.1.1
       source-map-js: 1.2.1
+
+  primeflex@4.0.0: {}
 
   primeicons@7.0.0: {}
 
