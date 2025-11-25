@@ -9,7 +9,7 @@ Make sure you have the following:
 
 - a [Redocly account with an organization](https://auth.cloud.redocly.com/registration)
 - a project that uses the **Starter** template in your Reunite organization
-See: [Create a project](/docs/realm/reunite/project/manage-projects#create-a-project) for instructions on creating a project.
+See: [Create a project](/page/reunite/project/manage-projects#create-a-project) for instructions on creating a project.
 
 
 ## Create a branch
@@ -69,7 +69,7 @@ Clean layout and a visible table of contents makes good content a pleasure to re
 
 The content can be a Markdown file with all the supported features of Markdoc, a React file, or an API description (such as an OpenAPI, GraphQL, or AsyncAPI description).
 
-Learn more about [Markdown in Redocly](/docs/realm/content/markdown) for all formatting options, or see [Use the editor](/docs/realm/reunite/project/use-editor) for details about the editor toolbar and features.
+Learn more about [Markdown in Redocly](/page/content/markdown) for all formatting options, or see [Use the editor](/page/reunite/project/use-editor) for details about the editor toolbar and features.
 
 Now that you have added some content to your landing page, you can preview your project.
 
@@ -88,7 +88,7 @@ The Webview pane shows formatting updates to ensure they render correctly before
 
 Screenshot of Webview preview pane
 Change the view to meet your needs, such as seeing how the landing page renders on mobile screens.
-See [Use the Webview](/docs/realm/reunite/project/use-webview) to learn more about the options you have when using this webview pane.
+See [Use the Webview](/page/reunite/project/use-webview) to learn more about the options you have when using this webview pane.
 
 ### In the deployment preview
 
@@ -104,7 +104,7 @@ Before you can open a pull request, you must make a commit to your development b
 A *commit* is a way of storing your changes to the branch in Git.
 You can continue to make updates to your branch and make additional commits.
 
-After you have committed, you can [open a pull request](/docs/realm/reunite/project/pull-request/open-pull-request) with your commits.
+After you have committed, you can [open a pull request](/page/reunite/project/pull-request/open-pull-request) with your commits.
 *Pull requests* show the differences between your branch and the main branch.
 They run checks for broken links, create deployment preview builds, and allow team members to review changes before merging.
 
@@ -270,12 +270,12 @@ If you used a different image or updated the logo name - update the file path in
 
 
 The logo updates immediately in the webview pane.
-If you don't see your changes, try refreshing the webview pane by clicking the [Reload](/docs/realm/reunite/project/use-webview#reload) button.
+If you don't see your changes, try refreshing the webview pane by clicking the [Reload](/page/reunite/project/use-webview#reload) button.
 You can also commit your update to view it [in the preview build](#in-the-deployment-preview).
 
 ## Update styles
 
-Customize your project's appearance using [CSS variables](/docs/realm/branding/customize-styles).
+Customize your project's appearance using [CSS variables](/page/branding/customize-styles).
 Create a `@theme/styles.css` file to override the default styling.
 
 ### Create a `@theme` folder
@@ -309,13 +309,13 @@ The editor includes a color picker when you hover over color values.
 
 Screenshot of the color picker tool in the Reunite editor
 The headings' color updates immediately in the live webview pane.
-If you don't see your changes, try restarting Webview by clicking the [Reload](/docs/realm/reunite/project/use-webview#reload) button.
+If you don't see your changes, try restarting Webview by clicking the [Reload](/page/reunite/project/use-webview#reload) button.
 You can also commit your update to view it [in the preview build](#in-the-deployment-preview).
 
 ## Resources
 
-- **[Sidebars configuration](/docs/realm/navigation/sidebars)** - Configure `sidebars.yaml` with nested items and groups for custom navigation structure
-- **[CSS variables dictionary](/docs/realm/branding/css-variables)** - Complete reference for customizing colors, fonts, spacing, and visual styling
-- **[Configure Redocly](/docs/realm/config)** - All configuration options available in the `redocly.yaml` file for project customization
-- **[User profile menu](/docs/realm/reunite/user-profile-menu)** - Manage notification settings, Git provider connections, and Reunite appearance preferences
+- **[Sidebars configuration](/page/navigation/sidebars)** - Configure `sidebars.yaml` with nested items and groups for custom navigation structure
+- **[CSS variables dictionary](/page/branding/css-variables)** - Complete reference for customizing colors, fonts, spacing, and visual styling
+- **[Configure Redocly](/page/config)** - All configuration options available in the `redocly.yaml` file for project customization
+- **[User profile menu](/page/reunite/user-profile-menu)** - Manage notification settings, Git provider connections, and Reunite appearance preferences
 - **[Markdown overview for technical writers](https://redocly.com/learn/markdoc)** - Learn Markdoc syntax for adding interactive elements to your documentation

@@ -1,0 +1,139 @@
+.folder-tree-item {
+  margin: 2px 0;
+}
+
+.folder-tree-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  cursor: default;
+}
+
+.folder-tree-header.folder-tree-clickable {
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+
+.folder-tree-header.folder-tree-active {
+  background-color: var(--color-link);
+  color: white;
+}
+
+.folder-tree-header.folder-tree-active .folder-tree-label,
+.folder-tree-header.folder-tree-active .folder-tree-icon {
+  color: white;
+}
+
+.folder-tree-header.folder-tree-active:hover {
+  background-color: var(--color-link-hover);
+}
+
+.folder-tree-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  transition: transform 0.2s;
+  width: 16px;
+  height: 16px;
+}
+
+.folder-tree-toggle:hover {
+  color: var(--color-link);
+}
+
+.folder-tree-toggle-placeholder {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+}
+
+.folder-tree-arrow {
+  display: inline-block;
+  font-size: 10px;
+  transition: transform 0.2s;
+  transform: rotate(0deg);
+}
+
+.folder-tree-arrow.expanded {
+  transform: rotate(90deg);
+}
+
+.folder-tree-icon {
+  font-size: 14px;
+  margin-right: 4px;
+}
+
+.folder-tree-label {
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.folder-tree-folder-label {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.folder-tree-link {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  gap: 6px;
+}
+
+.folder-tree-link:hover {
+  background-color: var(--color-border);
+  text-decoration: none;
+}
+
+.folder-tree-link.active {
+  background-color: var(--color-link);
+  color: white;
+}
+
+.folder-tree-link.active .folder-tree-icon,
+.folder-tree-link.active .folder-tree-label {
+  color: white;
+}
+
+.folder-tree-children {
+  margin-left: 4px;
+  /* border-left: 1px solid var(--color-border); */
+  padding-left: 8px;
+}
+
+.folder-tree-folder {
+  margin: 4px 0;
+}
+
+.folder-tree-index-indicator {
+  margin-left: auto;
+  font-size: 12px;
+  opacity: 0.6;
+  margin-left: 8px;
+}
+
+@media (max-width: 768px) {
+  .folder-tree-children {
+    margin-left: 0;
+    border-left: none;
+    padding-left: 0;
+  }
+  
+  .folder-tree-item {
+    padding-left: 0 !important;
+  }
+}
+

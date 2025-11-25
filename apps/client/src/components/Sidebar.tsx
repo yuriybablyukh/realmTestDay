@@ -1,43 +1,28 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
 import './Sidebar.css';
-
-interface FileInfo {
-  path: string;
-  relativePath: string;
-  title: string;
-  lastModified: string;
-}
+import DocumentationTree, { FolderNode } from './DocumentationTree';
 
 export default function Sidebar() {
-  const [files, setFiles] = useState<FileInfo[]>([]);
+  const [folderStructure, setFolderStructure] = useState<FolderNode[]>([]);
   const [loading, setLoading] = useState(true);
-  const location = useLocation();
 
   useEffect(() => {
-    fetchFiles();
+    fetchFolderStructure();
   }, []);
 
-  const fetchFiles = async () => {
+  const fetchFolderStructure = async () => {
     try {
-      const response = await fetch('/api/content/files');
+      const response = await fetch('/api/content/structure');
+      if (!response.ok) {
+        throw new Error(`Failed to fetch folder structure: ${response.statusText}`);
+      }
       const data = await response.json();
-      setFiles(data);
+      setFolderStructure(data);
       setLoading(false);
     } catch (error) {
-      console.error('Failed to fetch files:', error);
+      console.error('Failed to fetch folder structure:', error);
       setLoading(false);
     }
-  };
-
-  const getRouteFromPath = (relativePath: string): string => {
-    return `/page/${relativePath}`;
-  };
-
-  const isActive = (relativePath: string): boolean => {
-    const route = getRouteFromPath(relativePath);
-    return location.pathname === route || 
-           (location.pathname === '/' && relativePath.endsWith('index.md'));
   };
 
   if (loading) {
@@ -56,15 +41,7 @@ export default function Sidebar() {
         <h2>Documentation</h2>
       </div>
       <nav className="sidebar-nav">
-        {files.map((file) => (
-          <Link
-            key={file.relativePath}
-            to={getRouteFromPath(file.relativePath)}
-            className={`sidebar-link ${isActive(file.relativePath) ? 'active' : ''}`}
-          >
-            {file.title}
-          </Link>
-        ))}
+        <DocumentationTree folderStructure={folderStructure} />
       </nav>
     </aside>
   );

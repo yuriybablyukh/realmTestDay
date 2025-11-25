@@ -25,6 +25,19 @@ export class ContentController {
     }
   }
 
+  @Get('structure')
+  @HttpCode(HttpStatus.OK)
+  async getFolderStructure() {
+    try {
+      const structure = await this.contentService.getFolderStructure();
+      console.log(`[ContentController] Returning folder structure`);
+      return structure;
+    } catch (error) {
+      console.error('[ContentController] Error getting folder structure:', error);
+      throw error;
+    }
+  }
+
   @Get('file/:path(*)')
   @HttpCode(HttpStatus.OK)
   async getFileContent(@Param('path') path: string) {

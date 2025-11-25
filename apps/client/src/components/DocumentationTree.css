@@ -1,0 +1,110 @@
+
+/* DocumentationTree styles - ADDED A LIGHT GRAY BORDER */
+.documentation-tree {
+  width: 100%;
+  border: 1px solid #d1d5db; /* Light Gray Border */
+  border-radius: 8px; /* Optional: Adds a slight corner radius to the container */
+  padding: 0;
+}
+
+.documentation-tree .p-tree-container {
+  padding: 0;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+}
+
+.documentation-tree .p-treenode {
+  padding: 0;
+}
+
+.documentation-tree .p-treenode-content {
+  padding: 6px 6px;
+  border-radius: 5px;
+  transition: background-color 0.2s, color 0.2s; /* Added color to transition */
+  cursor: pointer;
+}
+
+/* Highlight/Hover Styles - Using Gray Colors */
+/* Hover state for non-selected item */
+.documentation-tree .p-treenode-content:hover {
+  background-color: #f3f4f6; /* Very light gray for subtle hover */
+  color: #1f2937; /* Dark text for contrast on light gray */
+}
+
+/* Highlighted (Selected) state */
+.documentation-tree .p-treenode-content.p-highlight {
+  background-color: #4b5563; /* Dark Slate Gray for highlight */
+  color: white; /* White text on dark gray */
+}
+
+/* Ensure text and icons are white within the highlighted node */
+.documentation-tree .p-treenode-content.p-highlight .documentation-tree-label,
+.documentation-tree .p-treenode-content.p-highlight .pi {
+  color: white;
+}
+
+.documentation-tree-node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.documentation-tree-label {
+  flex: 1;
+  font-size: 0.95rem;
+}
+
+.documentation-tree-index-indicator {
+  opacity: 0.6;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.documentation-tree-empty {
+  padding: var(--spacing-md);
+  color: var(--color-text-muted);
+  font-style: italic;
+  text-align: center;
+}
+
+/* PrimeReact Tree overrides for better integration */
+.documentation-tree .p-tree-toggler {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-text);
+  border: 1px solid transparent; /* Ensures a consistent border box for hover */
+  border-radius: 4px; /* Optional: makes the hover/focus box rounder */
+  transition: border-color 0.2s;
+}
+
+/* Toggler hover border set to a medium gray */
+.documentation-tree .p-tree-toggler:hover {
+  background-color: #e5e7eb; /* Light gray background on hover */
+  border-color: #9ca3af; /* Medium Gray border on hover */
+}
+
+.documentation-tree .p-treenode-icon {
+  margin-right: 0.5rem;
+  color: var(--color-text);
+}
+
+/* Ensure icon and toggler colors are white on the dark highlighted background */
+.documentation-tree .p-treenode-content.p-highlight .p-treenode-icon,
+.documentation-tree .p-treenode-content.p-highlight .p-tree-toggler {
+  color: white;
+  /* Removed background-color/border-color to rely on the parent highlight block */
+  background-color: transparent;
+  border-color: transparent;
+  border: none;
+}
+
+
+.documentation-tree .p-treenode-content.p-highlight:focus {
+  color: white;
+  /* Removed background-color/border-color to rely on the parent highlight block */
+  background-color: transparent;
+  border-color: transparent;
+  border: none;
+}

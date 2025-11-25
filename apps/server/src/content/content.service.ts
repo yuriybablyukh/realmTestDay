@@ -11,6 +11,16 @@ export interface FileInfo {
   lastModified: Date;
 }
 
+export interface FolderNode {
+  type: 'folder' | 'file';
+  name: string;
+  path: string; // Full relative path
+  title?: string; // Only for files
+  indexPath?: string; // Only for folders - path to index.md file if exists
+  children?: FolderNode[]; // Only for folders
+  lastModified?: Date;
+}
+
 @Injectable()
 export class ContentService {
   constructor(
@@ -23,8 +33,30 @@ export class ContentService {
   }
 
   async getAllFiles(): Promise<FileInfo[]> {
-    const markdownDir = this.getMarkdownDir();
+    const tree = await this.getFolderStructure();
     const files: FileInfo[] = [];
+
+    const flattenTree = (nodes: FolderNode[], currentPath: string = ''): void => {
+      for (const node of nodes) {
+        if (node.type === 'file') {
+          files.push({
+            path: node.path,
+            relativePath: node.path,
+            title: node.title || node.name,
+            lastModified: node.lastModified || new Date(),
+          });
+        } else if (node.children) {
+          flattenTree(node.children, node.path);
+        }
+      }
+    };
+
+    flattenTree(tree);
+    return files.sort((a, b) => a.relativePath.localeCompare(b.relativePath));
+  }
+
+  async getFolderStructure(): Promise<FolderNode[]> {
+    const markdownDir = this.getMarkdownDir();
     const markdocService = this.markdocService; // Capture service reference
 
     // Check if directory exists
@@ -38,30 +70,56 @@ export class ContentService {
       throw new Error(`Cannot access markdown directory: ${markdownDir}. Make sure the directory exists.`);
     }
 
-    const scanDirectory = async (dir: string, baseDir: string): Promise<void> => {
+    const buildTree = async (dir: string, baseDir: string): Promise<FolderNode[]> => {
+      const nodes: FolderNode[] = [];
+      
       try {
         const entries = await fs.readdir(dir, { withFileTypes: true });
 
-        for (const entry of entries) {
+        // Sort entries: directories first, then files
+        const sortedEntries = entries.sort((a, b) => {
+          if (a.isDirectory() && b.isFile()) return -1;
+          if (a.isFile() && b.isDirectory()) return 1;
+          return a.name.localeCompare(b.name);
+        });
+
+        for (const entry of sortedEntries) {
           const fullPath = path.join(dir, entry.name);
+          const relativePath = path.relative(baseDir, fullPath).replace(/\\/g, '/');
 
           if (entry.isDirectory()) {
-            await scanDirectory(fullPath, baseDir);
+            // Recursively build folder structure
+            const children = await buildTree(fullPath, baseDir);
+            
+            if (children.length > 0) {
+              // Check if this folder has an index file
+              const indexFile = children.find(
+                child => child.type === 'file' && 
+                (child.name.toLowerCase() === 'index.md' || 
+                 child.name.toLowerCase() === 'readme.md')
+              );
+              
+              // Only include folders that contain markdown files
+              nodes.push({
+                type: 'folder',
+                name: entry.name,
+                path: relativePath,
+                indexPath: indexFile ? indexFile.path : undefined,
+                children,
+              });
+            }
           } else if (
             entry.isFile() &&
             (entry.name.endsWith('.md') || entry.name.endsWith('.markdown'))
           ) {
             try {
-              const relativePath = path
-                .relative(baseDir, fullPath)
-                .replace(/\\/g, '/');
-              
               const stats = await fs.stat(fullPath);
               const parsed = await markdocService.parseMarkdown(fullPath);
 
-              files.push({
-                path: fullPath,
-                relativePath,
+              nodes.push({
+                type: 'file',
+                name: entry.name,
+                path: relativePath,
                 title: parsed.title,
                 lastModified: stats.mtime,
               });
@@ -73,11 +131,13 @@ export class ContentService {
       } catch (error) {
         console.error(`[ContentService] Error reading directory ${dir}:`, error);
       }
+
+      return nodes;
     };
 
-    await scanDirectory(markdownDir, markdownDir);
-    console.log(`[ContentService] Found ${files.length} markdown files in ${markdownDir}`);
-    return files.sort((a, b) => a.relativePath.localeCompare(b.relativePath));
+    const tree = await buildTree(markdownDir, markdownDir);
+    console.log(`[ContentService] Built folder structure with ${tree.length} top-level items`);
+    return tree;
   }
 
   async getFileContent(relativePath: string): Promise<ParsedMarkdown | null> {

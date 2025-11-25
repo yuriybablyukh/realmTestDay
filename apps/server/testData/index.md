@@ -2,10 +2,9 @@
 
 Reunite and Realm work together to help you author, review, and publish world-class developer portals and API documentation.
 
-This page provides an overview of how the system works вЂ” and how the different parts fit together.
+This page provides an overview of how the system works - and how the different parts fit together.
 
 ## How it works
-abc
 
 At a high level:
 
@@ -18,7 +17,7 @@ flowchart TD
 ```
 
 - **Reunite** is where publishers work: writing content, reviewing changes, and deploying Projects.
-- **Realm** powers the runtime and delivery of the Project вЂ” the experience your developers, partners, and customers see.
+- **Realm** powers the runtime and delivery of the Project - the experience your developers, partners, and customers see.
 
 
 ## Content flow
@@ -78,7 +77,7 @@ Role-based access control (RBAC) applies to:
 
 ## Next steps
 
-- [Get started with Reunite](/docs/realm/get-started/start-reunite-editor)
-- [Structure your project](/docs/realm/content/project-structure)
-- [Customize your branding](/docs/realm/branding)
-- [Set up integrations](/docs/realm/reunite/project/connect-git/connect-git-provider)
+- [Get started with Reunite](/page/get-started/start-reunite-editor)
+- [Structure your project](/page/content/project-structure)
+- [Customize your branding](/page/branding)
+- [Set up integrations](/page/reunite/project/connect-git/connect-git-provider)

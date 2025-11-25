@@ -24,7 +24,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         const transformed = Markdoc.transform(ast);
         // For now, render the raw markdown content
         // In a full implementation, you'd use Markdoc's React renderer
-        return content;
+        return transformed;
       }
       
       return content;

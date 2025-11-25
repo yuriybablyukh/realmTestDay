@@ -5,5 +5,5 @@ For development, you can use the built-in Reunite editor, or work locally using 
 
 Start your first project either in your browser with Reunite, or using your local development tools:
 
-- [Get started with the Reunite editor](/docs/realm/get-started/start-reunite-editor): Use the built-in editor in Reunite.
-- [Get started locally](/docs/realm/get-started/start-local-dev): Use a code editor on your local device.
+- [Get started with the Reunite editor](/page/get-started/start-reunite-editor): Use the built-in editor in Reunite.
+- [Get started locally](/page/get-started/start-local-dev): Use a code editor on your local device.

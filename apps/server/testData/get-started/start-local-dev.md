@@ -63,7 +63,7 @@ Add more pages to create a complete site.
 
 Supported formats
 These examples use Markdown, but Markdoc is also supported.
-Learn more about [Markdown in Redocly](/docs/realm/content/markdown) for all available formatting options and Markdoc features.
+Learn more about [Markdown in Redocly](/page/content/markdown) for all available formatting options and Markdoc features.
 
 Create files named `style-guide.md` and `about.md`.
 Add your own content or use the following examples:
@@ -113,12 +113,12 @@ For example, edit the file as shown in the following example to change the link 
 
 If you don't specify a label, the page title is used.
 Add more pages and customize navigation by reordering items and changing labels.
-There's more information and examples in the documentation pages for [working with sidebars](/docs/realm/navigation/sidebars).
+There's more information and examples in the documentation pages for [working with sidebars](/page/navigation/sidebars).
 
 ## Fine-tune your configuration
 
 Customize your project further with configuration options.
-All the configuration for Redocly projects is done using [configuration options](/docs/realm/config) in a file named `redocly.yaml`.
+All the configuration for Redocly projects is done using [configuration options](/page/config) in a file named `redocly.yaml`.
 By changing the settings in this file, you can adjust the project behavior to fit your use case.
 
 Create a file called `redocly.yaml`, then try the following examples (or pick some other configuration settings) to change how the site looks.
@@ -163,7 +163,7 @@ footer:
 ```
 
 
-View the [full configuration options list](/docs/realm/config) to see what else you can change.
+View the [full configuration options list](/page/config) to see what else you can change.
 
 ## Add API reference documentation
 
@@ -185,12 +185,12 @@ Explore the generated documentation and see how the API you picked is presented.
 API reference documentation is a vital part of API experience, and our Redoc rendering makes it a good experience.
 
 Screenshot of Redoc rendering the Museum API
-Many aspects of the API documentation are configurable, visit the [openapi configuration page](/docs/realm/config/openapi) for more information and ideas.
+Many aspects of the API documentation are configurable, visit the [openapi configuration page](/page/config/openapi) for more information and ideas.
 
 ## Style to suit
 
 Apply your company brand identity by customizing the site styling.
-Redocly uses [CSS variables](/docs/realm/branding/customize-styles) for most of the styling on the site.
+Redocly uses [CSS variables](/page/branding/customize-styles) for most of the styling on the site.
 Set key variables to deliver consistent styling throughout the project.
 
 To customize the styles:
@@ -227,7 +227,7 @@ Your site looks a bit different to the default, as you can see in the following 
 
 Get started demo site without styles
 Get started demo site with styles
-Explore the [CSS variables reference](/docs/realm/branding/css-variables) or inspect your site with web developer tools in your browser to identify the variables to change.
+Explore the [CSS variables reference](/page/branding/css-variables) or inspect your site with web developer tools in your browser to identify the variables to change.
 
 ## Publish your site
 
@@ -236,15 +236,15 @@ Publish your content to Redocly when you're satisfied with the results:
 
 1. Add your files to a Git repository if you haven't already.
 2. Push the files to your Git provider (we support GitHub, GitLab, Azure DevOps, and Bitbucket).
-3. Log in to Reunite and create a new project; [connect to your Git remote repository](/docs/realm/reunite/project/connect-git/connect-git-provider).
+3. Log in to Reunite and create a new project; [connect to your Git remote repository](/page/reunite/project/connect-git/connect-git-provider).
 4. Your project is created and your site is built automatically.
 
 
 ## Resources
 
 - **[Multi-sidebar example project](https://github.com/Redocly/warp-multi-sidebars)** - Complete template project demonstrating API documentation with multiple sidebars, guides, tutorials, and advanced navigation
-- **[Configuration options](/docs/realm/config)** - Complete reference for all `redocly.yaml` configuration settings and customization options
-- **[Working with sidebars](/docs/realm/navigation/sidebars)** - Advanced sidebar configuration including nested navigation, groups, and custom labels
-- **[CSS variables reference](/docs/realm/branding/css-variables)** - Complete dictionary of available CSS variables for styling customization
-- **[OpenAPI configuration](/docs/realm/config/openapi)** - Configure API reference documentation rendering and behavior options
-- **[Connect Git provider](/docs/realm/reunite/project/connect-git/connect-git-provider)** - Set up automatic builds and deployment from your Git repository
+- **[Configuration options](/page/config)** - Complete reference for all `redocly.yaml` configuration settings and customization options
+- **[Working with sidebars](/page/navigation/sidebars)** - Advanced sidebar configuration including nested navigation, groups, and custom labels
+- **[CSS variables reference](/page/branding/css-variables)** - Complete dictionary of available CSS variables for styling customization
+- **[OpenAPI configuration](/page/config/openapi)** - Configure API reference documentation rendering and behavior options
+- **[Connect Git provider](/page/reunite/project/connect-git/connect-git-provider)** - Set up automatic builds and deployment from your Git repository
