@@ -30,7 +30,7 @@ export class FileWatcherService extends EventEmitter implements OnModuleInit, On
   private async startWatching() {
     // Watch for .md and .markdown files
     const watchPath = path.join(this.markdownDir, '**/*.{md,markdown}');
-    
+
     this.watcher = chokidar.watch(watchPath, {
       ignored: /(^|[\/\\])\../, // ignore dotfiles
       persistent: true,
@@ -77,4 +77,3 @@ export class FileWatcherService extends EventEmitter implements OnModuleInit, On
     return this.markdownDir;
   }
 }
-

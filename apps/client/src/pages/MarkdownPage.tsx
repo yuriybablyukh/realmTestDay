@@ -19,13 +19,13 @@ export default function MarkdownPage() {
   const getPathFromLocation = (): string | null => {
     const pathname = location.pathname;
     console.log('[MarkdownPage] Full pathname:', pathname);
-    
+
     if (pathname.startsWith('/page/')) {
       const path = pathname.substring('/page/'.length);
       console.log('[MarkdownPage] Extracted path:', path);
       return path || null;
     }
-    
+
     return null;
   };
 
@@ -55,17 +55,20 @@ export default function MarkdownPage() {
     try {
       setLoading(true);
       setError(null);
-      
+
       // Encode the path properly for URL - split by '/' and encode each segment
-      const encodedPath = filePath.split('/').map(segment => encodeURIComponent(segment)).join('/');
+      const encodedPath = filePath
+        .split('/')
+        .map((segment) => encodeURIComponent(segment))
+        .join('/');
       console.log(`[MarkdownPage] Loading file: ${filePath} (encoded: ${encodedPath})`);
-      
+
       const response = await fetch(`/api/content/file/${encodedPath}`);
-      
+
       if (!response.ok) {
         const errorText = await response.text();
         console.error(`[MarkdownPage] API error: ${response.status} - ${errorText}`);
-        
+
         if (response.status === 404) {
           setError(`File not found: ${filePath}`);
         } else {
@@ -107,4 +110,3 @@ export default function MarkdownPage() {
 
   return <MarkdownRenderer content={markdown.content} />;
 }
-

@@ -8,7 +8,6 @@ This page provides an overview of how the system works - and how the different p
 
 At a high level:
 
-
 ```mermaid
 flowchart TD
     remote["Content sources (Git + Remote content)"] --> reunite["Reunite (Collaboration Suite)"]
@@ -19,9 +18,7 @@ flowchart TD
 - **Reunite** is where publishers work: writing content, reviewing changes, and deploying Projects.
 - **Realm** powers the runtime and delivery of the Project - the experience your developers, partners, and customers see.
 
-
 ## Content flow
-
 
 ```mermaid
 flowchart TD
@@ -38,7 +35,6 @@ flowchart TD
 - **Reunite** manages pull requests, reviews, and deployments.
 - **Realm** builds the Project for your consumers.
 
-
 ## Reunite workspace
 
 The **Reunite** collaboration suite includes:
@@ -52,7 +48,6 @@ The **Reunite** collaboration suite includes:
 - Compliance reports
 - And more...
 
-
 ## Integrations
 
 You can connect to external systems:
@@ -61,7 +56,6 @@ You can connect to external systems:
 - CI/CD pipelines
 - Analytics and API operations platforms
 - Remote content sources (Git-based or URL-based)
-
 
 ## Access management
 
@@ -73,7 +67,6 @@ Role-based access control (RBAC) applies to:
 - Navigation elements
 - API operations
 - Granular bits of content
-
 
 ## Next steps
 

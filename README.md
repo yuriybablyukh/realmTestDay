@@ -40,11 +40,13 @@ pnpm dev:client  # Frontend only
 You can specify the directory containing markdown files in three ways:
 
 1. **CLI Argument** (recommended):
+
    ```bash
    pnpm dev:server -- --dir /path/to/markdown/files
    ```
 
 2. **Environment Variable**:
+
    ```bash
    MARKDOWN_DIR=/path/to/markdown/files pnpm dev:server
    ```
@@ -113,6 +115,7 @@ The backend will be available at `http://localhost:3000`.
 ### Port Already in Use
 
 If port 3000 or 5173 is already in use, you can:
+
 - Change the backend port in `apps/server/src/main.ts`
 - Change the frontend port in `apps/client/vite.config.ts`
 
@@ -127,4 +130,3 @@ Make sure the backend is running and accessible. Check browser console for WebSo
 ## License
 
 MIT
-

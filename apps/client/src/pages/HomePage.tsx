@@ -16,7 +16,7 @@ export default function HomePage() {
     try {
       // Try common index file names in root directory
       const indexFiles = ['index.md', 'readme.md', 'README.md'];
-      
+
       for (const indexFile of indexFiles) {
         try {
           const response = await fetch(`/api/content/file/${indexFile}`);
@@ -30,14 +30,14 @@ export default function HomePage() {
           continue;
         }
       }
-      
+
       // If no index found, try to find first file from structure or flat list
       try {
         // Try to get folder structure first
         const structureResponse = await fetch('/api/content/structure');
         if (structureResponse.ok) {
           const structure = await structureResponse.json();
-          
+
           // Find first file in structure (breadth-first)
           const findFirstFile = (nodes: any[]): string | null => {
             for (const node of nodes) {
@@ -51,7 +51,7 @@ export default function HomePage() {
             }
             return null;
           };
-          
+
           const firstFile = findFirstFile(structure);
           if (firstFile) {
             navigate(`/page/${firstFile}`);
@@ -61,11 +61,11 @@ export default function HomePage() {
       } catch {
         // Fallback to flat list
       }
-      
+
       // Fallback: If no index found, redirect to first available file
       const filesResponse = await fetch('/api/content/files');
       const files = await filesResponse.json();
-      
+
       if (files.length > 0) {
         navigate(`/page/${files[0].relativePath}`);
       } else {
@@ -85,4 +85,3 @@ export default function HomePage() {
 
   return <MarkdownRenderer content={content || ''} />;
 }
-

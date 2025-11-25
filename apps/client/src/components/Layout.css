@@ -15,9 +15,8 @@
   .layout {
     flex-direction: column;
   }
-  
+
   .main-content {
     padding: var(--spacing-md);
   }
 }
-

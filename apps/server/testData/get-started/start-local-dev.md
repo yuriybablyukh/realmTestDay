@@ -9,14 +9,12 @@ Make sure you have the following:
 
 - [Node.js](https://nodejs.org/en) LTS version or later.
 
-
 ## Start with an index page
 
 The landing page for each directory in your project is `index.md`.
 Create a fresh directory for your new project, and then add a file named `index.md`.
 
 Create your own content or use the following Markdown in your `index.md` file:
-
 
 ```markdown index.md
 # Start something new
@@ -49,7 +47,6 @@ Using a particular source control is outside of the scope of this guide, but it'
 Redocly has a local development server that you can use to preview your work on your local machine.
 Start the preview by running the following command in your terminal, in your project directory:
 
-
 ```bash
 npx @redocly/cli preview
 ```
@@ -68,7 +65,6 @@ Learn more about [Markdown in Redocly](/page/content/markdown) for all available
 Create files named `style-guide.md` and `about.md`.
 Add your own content or use the following examples:
 
-
 ```markdown style-guide.md
 # Style guide
 
@@ -79,7 +75,6 @@ Add your own content or use the following examples:
 - Every page needs links to other interesting pages.
 - Never use future tense.
 ```
-
 
 ```markdown about.md
 # About
@@ -93,7 +88,6 @@ If you want more control over the navigation, such as specifying the order, chan
 
 To configure the sidebar for your project, create a file named `sidebars.yaml` and add the following content:
 
-
 ```yaml sidebars.yaml
 - page: index.md
 - page: style-guide.md
@@ -102,7 +96,6 @@ To configure the sidebar for your project, create a file named `sidebars.yaml` a
 
 This displays the pages in a specific order, and you can also change the display labels.
 For example, edit the file as shown in the following example to change the link to the index page:
-
 
 ```yaml sidebars.yaml
 - page: index.md
@@ -125,9 +118,9 @@ Create a file called `redocly.yaml`, then try the following examples (or pick so
 Make changes incrementally and preview each update.
 
 1. Published sites should match your company's brand.
-Styling is covered in a later section, but as a first step let's configure a logo file to use.
-Create an `images/` folder and add your logo there.
-Use this sample logo if you don't have your own:
+   Styling is covered in a later section, but as a first step let's configure a logo file to use.
+   Create an `images/` folder and add your logo there.
+   Use this sample logo if you don't have your own:
 
 Use the following configuration to set the logo for your site:
 
@@ -135,15 +128,17 @@ Use the following configuration to set the logo for your site:
 logo:
   image: ./images/logo.png
 ```
+
 2. For bigger or more complex projects, the breadcrumbs feature displays above each page and helps users to understand where they are in the site structure.
-Turn off breadcrumbs for simpler projects:
+   Turn off breadcrumbs for simpler projects:
 
 ```yaml redocly.yaml
 breadcrumbs:
   hide: true
 ```
+
 3. Some links are useful on every page, so it's a good idea to add a footer to accommodate them.
-The setting for this is in `footer`, try adding something like the following example:
+   The setting for this is in `footer`, try adding something like the following example:
 
 ```yaml redocly.yaml
 footer:
@@ -162,7 +157,6 @@ footer:
           label: OpenAPI
 ```
 
-
 View the [full configuration options list](/page/config) to see what else you can change.
 
 ## Add API reference documentation
@@ -174,7 +168,6 @@ Create an `apis/` directory in your project and add the OpenAPI file(s) there.
 
 To include the API in the sidebar, add the root file to `sidebars.yaml`.
 The API reference adds sidebar entries for the user to navigate the various sections, so try adding the API description as the page for a group sidebar entry, like the following example:
-
 
 ```yaml sidebars.yaml
 - group: Museum API
@@ -199,9 +192,7 @@ To customize the styles:
 - Add a `styles.css` file in the @theme folder.
 - Add entries to `style.css` to override any CSS variables you'd like to change.
 
-
 For example, set your company brand color:
-
 
 ```css @theme/styles.css
 :root {
@@ -212,7 +203,6 @@ For example, set your company brand color:
 CSS variables apply changes consistently throughout the site.
 For example, changing `--font-size-base` scales all text proportionally.
 Set background colors on the navbar and footer to reinforce brand identity:
-
 
 ```css @theme/styles.css
 :root {
@@ -238,7 +228,6 @@ Publish your content to Redocly when you're satisfied with the results:
 2. Push the files to your Git provider (we support GitHub, GitLab, Azure DevOps, and Bitbucket).
 3. Log in to Reunite and create a new project; [connect to your Git remote repository](/page/reunite/project/connect-git/connect-git-provider).
 4. Your project is created and your site is built automatically.
-
 
 ## Resources
 

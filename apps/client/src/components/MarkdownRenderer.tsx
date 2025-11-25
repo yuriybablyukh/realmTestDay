@@ -15,10 +15,10 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   const processedContent = useMemo(() => {
     try {
       const ast = Markdoc.parse(content);
-      
+
       // Check if it's plain markdown or has Markdoc-specific features
       const hasMarkdocFeatures = checkForMarkdocFeatures(ast);
-      
+
       if (hasMarkdocFeatures) {
         // Use Markdoc transformation
         const transformed = Markdoc.transform(ast);
@@ -26,7 +26,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
         // In a full implementation, you'd use Markdoc's React renderer
         return transformed;
       }
-      
+
       return content;
     } catch (error) {
       console.error('Error parsing with Markdoc:', error);
@@ -36,10 +36,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
 
   return (
     <article className="markdown-content">
-      <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw, rehypeHighlight]}
-      >
+      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeHighlight]}>
         {processedContent}
       </ReactMarkdown>
     </article>

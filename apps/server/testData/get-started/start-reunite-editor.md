@@ -9,8 +9,7 @@ Make sure you have the following:
 
 - a [Redocly account with an organization](https://auth.cloud.redocly.com/registration)
 - a project that uses the **Starter** template in your Reunite organization
-See: [Create a project](/page/reunite/project/manage-projects#create-a-project) for instructions on creating a project.
-
+  See: [Create a project](/page/reunite/project/manage-projects#create-a-project) for instructions on creating a project.
 
 ## Create a branch
 
@@ -19,7 +18,7 @@ summary
 Learn more about branches
 Reunite uses Git for version control, which means changes are made on development branches and are introduced to the main branch of the project through pull requests.
 
-*Branches* are copies where you can make changes to the project without affecting the production project until you are ready.
+_Branches_ are copies where you can make changes to the project without affecting the production project until you are ready.
 If you want changes from a branch to be added to the production project, you merge a pull request.
 
 Before you make any changes to your project, create a new branch.
@@ -31,8 +30,7 @@ To create a new branch:
 1. From the Reunite editor, click the name of the current branch at the top of the page.
 
 2. Enter the name for your new branch, for example `new-dev-branch`, and select **Create branch**.
-Reunite automatically replaces spaces with hyphens `-`because spaces are not allowed in branch names.
-
+   Reunite automatically replaces spaces with hyphens `-`because spaces are not allowed in branch names.
 
 ## Add content to the landing page
 
@@ -98,27 +96,25 @@ The deployment preview includes all changes you have committed to your branch.
 details
 summary
 Learn more about pull requests
-Reunite uses *Git* for *version control*, which means changes are made on *development branches* and are introduced to the *main branch* of the project through *pull requests*.
+Reunite uses _Git_ for _version control_, which means changes are made on _development branches_ and are introduced to the _main branch_ of the project through _pull requests_.
 
 Before you can open a pull request, you must make a commit to your development branch.
-A *commit* is a way of storing your changes to the branch in Git.
+A _commit_ is a way of storing your changes to the branch in Git.
 You can continue to make updates to your branch and make additional commits.
 
 After you have committed, you can [open a pull request](/page/reunite/project/pull-request/open-pull-request) with your commits.
-*Pull requests* show the differences between your branch and the main branch.
+_Pull requests_ show the differences between your branch and the main branch.
 They run checks for broken links, create deployment preview builds, and allow team members to review changes before merging.
 
 To see a preview build of your project:
 
 1. Commit your updates.
-Steps to commit
+   Steps to commit
 2. After you commit changes to the branch, open a pull request.
-Steps to open a pull request
+   Steps to open a pull request
 3. Click the **Preview** button in the top right corner of the page.
-You might need to wait until the deployment completes before you can access the preview deployment,
-otherwise you will be redirected to the deployment details page.
-
-
+   You might need to wait until the deployment completes before you can access the preview deployment,
+   otherwise you will be redirected to the deployment details page.
 
 A deployment preview of the project with your changes opens in a separate browser window.
 
@@ -134,14 +130,12 @@ Using the following steps, create the following two new files:
 - `style-guide.md`
 - `about.md`
 
-
 To create a new Markdown file:
 
 1. Click the **+** icon in the top right corner of the file tree in your editor.
 
 2. Select **New file**.
 3. Enter the file name into the text field and press `return` or `enter` on your keyboard.
-
 
 Add your own content to the Markdown files or use the following example content:
 
@@ -160,7 +154,6 @@ Example content
 - Never use future tense.
 ```
 
-
 ```markdown about.md
 # About
 
@@ -172,6 +165,7 @@ Tip
 You can turn on word wrap in the editor by selecting the **More actions** menu in the top right corner of the editing pane and selecting **Word wrap**.
 
 Screenshot showing word wrap option in the editor in Reunite
+
 ## Customize the sidebar navigation
 
 When you add more files to your project, a link to those files is automatically added to the generated sidebar navigation menu.
@@ -196,7 +190,6 @@ To add a `sidebars.yaml` file to your project:
 2. Select **New file**.
 3. Enter the `sidebars.yaml` as the file name into the text field and press `return` or `enter` on your keyboard.
 
-
 Now that you have added a `sidebars.yaml` file to your project, you can configure it.
 
 ### Configure the `sidebars.yaml` file
@@ -204,7 +197,6 @@ Now that you have added a `sidebars.yaml` file to your project, you can configur
 After you have added a `sidebars.yaml` file to your project, you need to add to it the pages and links you want included in your sidebar navigation using YAML syntax.
 
 Add the following sample configuration to your `sidebars.yaml` file:
-
 
 ```yaml sidebars.yaml
 - page: index.md
@@ -246,7 +238,6 @@ To use the Redocly logo:
 4. Select where you want to save the image.
 5. Click **Save**.
 
-
 Redocly logo
 To add an image file to your project, drag the logo image file from where it is located on your computer and drop it into your `index.md` file.
 Afterward, a correctly formatted image Markdown tag is added to your `index.md` file.
@@ -266,8 +257,8 @@ logo:
   image: ./images/logo.png
   link: /
 ```
-If you used a different image or updated the logo name - update the file path in the configuration to reflect your changes.
 
+If you used a different image or updated the logo name - update the file path in the configuration to reflect your changes.
 
 The logo updates immediately in the webview pane.
 If you don't see your changes, try refreshing the webview pane by clicking the [Reload](/page/reunite/project/use-webview#reload) button.
@@ -285,22 +276,19 @@ Create a `@theme/styles.css` file to override the default styling.
 2. Select **New folder**.
 3. Enter `@theme` and press `return`.
 
-
 ### Create a `styles.css` file
 
 1. Right-click on the `@theme` folder.
 2. Select **New file**.
 3. Enter `styles.css`.
 
-
 ### Add CSS variables
 
 Add the following to your `styles.css` file to change the heading color:
 
-
 ```css @theme/styles.css
 :root {
-   --heading-text-color: red;
+  --heading-text-color: red;
 }
 ```
 

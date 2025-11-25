@@ -7,4 +7,3 @@ import { FileWatcherModule } from '../file-watcher/file-watcher.module';
   providers: [FileChangeGateway],
 })
 export class WebSocketModule {}
-

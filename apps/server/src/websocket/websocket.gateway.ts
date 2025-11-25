@@ -15,9 +15,7 @@ import * as path from 'path';
   },
 })
 @Injectable()
-export class FileChangeGateway
-  implements OnGatewayConnection, OnGatewayDisconnect, OnModuleInit
-{
+export class FileChangeGateway implements OnGatewayConnection, OnGatewayDisconnect, OnModuleInit {
   @WebSocketServer()
   server: Server;
 
@@ -45,4 +43,3 @@ export class FileChangeGateway
     console.log(`Client disconnected: ${client.id}`);
   }
 }
-

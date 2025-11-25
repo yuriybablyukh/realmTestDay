@@ -7,11 +7,13 @@ A fully functional prototype of a Realm competitor that renders markdown files a
 ## 📦 What Was Built
 
 ### 1. Monorepo Structure
+
 - ✅ pnpm workspaces configuration
 - ✅ Separate apps for frontend and backend
 - ✅ Shared TypeScript configuration
 
 ### 2. Backend (NestJS)
+
 - ✅ **Config Service**: Handles directory path from CLI args, env vars, or defaults
 - ✅ **Markdoc Service**: Parses markdown files using Markdoc
 - ✅ **File Watcher Service**: Monitors file changes with Chokidar
@@ -21,6 +23,7 @@ A fully functional prototype of a Realm competitor that renders markdown files a
 - ✅ CORS enabled for frontend communication
 
 ### 3. Frontend (React + Vite)
+
 - ✅ **Layout Component**: Sidebar navigation + main content area
 - ✅ **Markdown Renderer**: Renders markdown with react-markdown and syntax highlighting
 - ✅ **WebSocket Hook**: Listens for file changes and triggers reload
@@ -30,6 +33,7 @@ A fully functional prototype of a Realm competitor that renders markdown files a
 - ✅ Full TypeScript implementation
 
 ### 4. Features Implemented
+
 - ✅ **Markdoc Integration**: Backend parsing with Markdoc
 - ✅ **Directory Input**: CLI args (`--dir`), env var (`MARKDOWN_DIR`), or default (`./testData`)
 - ✅ **Live Editing**: File watching + WebSocket + automatic page refresh
@@ -40,12 +44,14 @@ A fully functional prototype of a Realm competitor that renders markdown files a
 ## 🏗️ Architecture
 
 ### Tech Stack
+
 - **Backend**: NestJS, TypeScript, Markdoc, Chokidar, Socket.IO
 - **Frontend**: React, TypeScript, Vite, React Router, React Markdown, Socket.IO Client
 - **Package Manager**: pnpm with workspaces
 - **Build Tools**: Vite (frontend), NestJS CLI (backend)
 
 ### API Endpoints
+
 - `GET /api/content/files` - List all markdown files with metadata
 - `GET /api/content/file/:path` - Get content of specific file
 - WebSocket: `ws://localhost:3000` - Real-time file change notifications
@@ -92,22 +98,26 @@ A fully functional prototype of a Realm competitor that renders markdown files a
 ## ✨ Key Features
 
 ### Live Editing
+
 - Files are watched for changes
 - Changes trigger WebSocket events
 - Browser automatically refreshes affected pages
 - No manual refresh needed
 
 ### Markdoc Support
+
 - Backend parses markdown with Markdoc
 - Frontend renders with react-markdown (fallback)
 - Ready for full Markdoc React component integration
 
 ### Smart Navigation
+
 - Auto-generated sidebar from file structure
 - Home page auto-detects index.md
 - Each file gets its own clean URL
 
 ### Developer Experience
+
 - Fast hot reload with Vite
 - TypeScript for type safety
 - Clean, modular architecture
@@ -137,7 +147,6 @@ A fully functional prototype of a Realm competitor that renders markdown files a
 ✅ Accept directory via CLI argument, env variable, or default  
 ✅ Live editing with automatic refresh  
 ✅ Each markdown file as separate page  
-✅ TypeScript, Vite, React, Node.js, NestJS, pnpm  
+✅ TypeScript, Vite, React, Node.js, NestJS, pnpm
 
 All requirements successfully implemented!
-

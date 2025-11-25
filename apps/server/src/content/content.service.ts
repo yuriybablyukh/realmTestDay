@@ -25,7 +25,7 @@ export interface FolderNode {
 export class ContentService {
   constructor(
     private readonly configService: ConfigService,
-    private readonly markdocService: MarkdocService,
+    private readonly markdocService: MarkdocService
   ) {}
 
   private getMarkdownDir(): string {
@@ -67,12 +67,14 @@ export class ContentService {
       }
     } catch (error) {
       console.error(`[ContentService] Error accessing markdown directory: ${markdownDir}`, error);
-      throw new Error(`Cannot access markdown directory: ${markdownDir}. Make sure the directory exists.`);
+      throw new Error(
+        `Cannot access markdown directory: ${markdownDir}. Make sure the directory exists.`
+      );
     }
 
     const buildTree = async (dir: string, baseDir: string): Promise<FolderNode[]> => {
       const nodes: FolderNode[] = [];
-      
+
       try {
         const entries = await fs.readdir(dir, { withFileTypes: true });
 
@@ -90,15 +92,16 @@ export class ContentService {
           if (entry.isDirectory()) {
             // Recursively build folder structure
             const children = await buildTree(fullPath, baseDir);
-            
+
             if (children.length > 0) {
               // Check if this folder has an index file
               const indexFile = children.find(
-                child => child.type === 'file' && 
-                (child.name.toLowerCase() === 'index.md' || 
-                 child.name.toLowerCase() === 'readme.md')
+                (child) =>
+                  child.type === 'file' &&
+                  (child.name.toLowerCase() === 'index.md' ||
+                    child.name.toLowerCase() === 'readme.md')
               );
-              
+
               // Only include folders that contain markdown files
               nodes.push({
                 type: 'folder',
@@ -145,23 +148,25 @@ export class ContentService {
       const markdownDir = this.getMarkdownDir();
       console.log(`[ContentService] Getting file content for: ${relativePath}`);
       console.log(`[ContentService] Markdown directory: ${markdownDir}`);
-      
+
       // Normalize the relative path (handle forward/backward slashes)
       const normalizedRelativePath = relativePath.replace(/\\/g, '/');
-      
+
       // Build full path using path.join for cross-platform compatibility
       const fullPath = path.join(markdownDir, normalizedRelativePath);
-      
+
       // Resolve to absolute path and normalize
       const resolvedPath = path.resolve(fullPath);
       const normalizedMarkdownDir = path.resolve(markdownDir);
-      
+
       console.log(`[ContentService] Resolved path: ${resolvedPath}`);
       console.log(`[ContentService] Normalized markdown dir: ${normalizedMarkdownDir}`);
-      
+
       // Security check: ensure the resolved path is within the markdown directory
       if (!resolvedPath.startsWith(normalizedMarkdownDir)) {
-        console.error(`[ContentService] Path traversal attempt detected: ${relativePath} -> ${resolvedPath}`);
+        console.error(
+          `[ContentService] Path traversal attempt detected: ${relativePath} -> ${resolvedPath}`
+        );
         throw new Error('Invalid path: path traversal detected');
       }
 
@@ -179,7 +184,7 @@ export class ContentService {
 
       const parsed = await this.markdocService.parseMarkdown(resolvedPath);
       console.log(`[ContentService] Successfully parsed file: ${relativePath}`);
-      
+
       return parsed;
     } catch (error) {
       console.error(`[ContentService] Error reading file ${relativePath}:`, error);
@@ -203,4 +208,3 @@ export class ContentService {
     }
   }
 }
-

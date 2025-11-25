@@ -10,4 +10,3 @@ import { MarkdocModule } from '../markdoc/markdoc.module';
   providers: [ContentService],
 })
 export class ContentModule {}
-

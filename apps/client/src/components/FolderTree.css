@@ -17,7 +17,6 @@
   transition: background-color 0.2s;
 }
 
-
 .folder-tree-header.folder-tree-active {
   background-color: var(--color-link);
   color: white;
@@ -131,9 +130,8 @@
     border-left: none;
     padding-left: 0;
   }
-  
+
   .folder-tree-item {
     padding-left: 0 !important;
   }
 }
-

@@ -20,7 +20,7 @@ interface FolderTreeProps {
 export default function FolderTree({ node, level = 0 }: FolderTreeProps) {
   const location = useLocation();
   const navigate = useNavigate();
-  
+
   const getRouteFromPath = (relativePath: string): string => {
     return `/page/${relativePath}`;
   };
@@ -43,9 +43,9 @@ export default function FolderTree({ node, level = 0 }: FolderTreeProps) {
     if (folder.type === 'file') {
       return isActive(folder.path);
     }
-    
+
     if (folder.children) {
-      return folder.children.some(child => {
+      return folder.children.some((child) => {
         if (child.type === 'file') {
           return isActive(child.path);
         }
@@ -57,7 +57,7 @@ export default function FolderTree({ node, level = 0 }: FolderTreeProps) {
         return containsActivePath(child);
       });
     }
-    
+
     return false;
   };
 
@@ -86,10 +86,7 @@ export default function FolderTree({ node, level = 0 }: FolderTreeProps) {
     const route = getRouteFromPath(node.path);
     return (
       <div className="folder-tree-item" style={{ paddingLeft: `${level * 16}px` }}>
-        <Link
-          to={route}
-          className={`folder-tree-link ${isActive(node.path) ? 'active' : ''}`}
-        >
+        <Link to={route} className={`folder-tree-link ${isActive(node.path) ? 'active' : ''}`}>
           <span className="folder-tree-icon">📄</span>
           <span className="folder-tree-label">{node.title || node.name}</span>
         </Link>
@@ -106,7 +103,7 @@ export default function FolderTree({ node, level = 0 }: FolderTreeProps) {
     if ((e.target as HTMLElement).closest('.folder-tree-toggle')) {
       return;
     }
-    
+
     // If folder has an index file, navigate to it
     if (hasIndex && node.indexPath) {
       e.preventDefault();
@@ -117,7 +114,7 @@ export default function FolderTree({ node, level = 0 }: FolderTreeProps) {
 
   return (
     <div className="folder-tree-item folder-tree-folder" style={{ paddingLeft: `${level * 16}px` }}>
-      <div 
+      <div
         className={`folder-tree-header ${hasIndex ? 'folder-tree-clickable' : ''} ${isFolderActive(node) ? 'folder-tree-active' : ''}`}
         onClick={handleFolderClick}
       >
@@ -127,18 +124,20 @@ export default function FolderTree({ node, level = 0 }: FolderTreeProps) {
             onClick={toggleExpand}
             aria-label={isExpanded ? 'Collapse folder' : 'Expand folder'}
           >
-            <span className={`folder-tree-arrow ${isExpanded ? 'expanded' : ''}`}>
-              ▶
-            </span>
+            <span className={`folder-tree-arrow ${isExpanded ? 'expanded' : ''}`}>▶</span>
           </button>
         ) : (
           <span className="folder-tree-toggle-placeholder"></span>
         )}
         <span className="folder-tree-icon">📁</span>
         <span className="folder-tree-label folder-tree-folder-label">{node.name}</span>
-        {hasIndex && <span className="folder-tree-index-indicator" title="Click to open index file">📄</span>}
+        {hasIndex && (
+          <span className="folder-tree-index-indicator" title="Click to open index file">
+            📄
+          </span>
+        )}
       </div>
-      
+
       {hasChildren && isExpanded && (
         <div className="folder-tree-children">
           {node.children!.map((child) => (
@@ -149,4 +148,3 @@ export default function FolderTree({ node, level = 0 }: FolderTreeProps) {
     </div>
   );
 }
-

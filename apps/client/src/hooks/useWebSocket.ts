@@ -20,11 +20,11 @@ export function useWebSocket() {
 
     socket.on('fileChanged', (data: { filePath: string; eventType: string }) => {
       console.log('File changed:', data);
-      
+
       // Reload the page if the current page's file changed
       const currentPath = window.location.pathname;
       const filePath = data.filePath.replace(/\\/g, '/');
-      
+
       if (
         currentPath === `/page/${filePath}` ||
         (currentPath === '/' && filePath.endsWith('index.md'))
@@ -42,4 +42,3 @@ export function useWebSocket() {
     };
   }, []);
 }
-

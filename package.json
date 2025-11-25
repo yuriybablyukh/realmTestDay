@@ -8,7 +8,8 @@
     "dev:server": "pnpm --filter ./apps/server dev",
     "dev:client": "pnpm --filter ./apps/client dev",
     "build": "pnpm --filter ./apps/server build && pnpm --filter ./apps/client build",
-    "start": "pnpm --filter ./apps/server start:prod"
+    "start": "pnpm --filter ./apps/server start:prod",
+    "format": "prettier . --write"
   },
   "workspaces": [
     "apps/*"
@@ -19,7 +20,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.10.0",
+    "prettier": "^3.6.2",
     "typescript": "^5.3.3"
   }
 }
-

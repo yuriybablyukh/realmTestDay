@@ -6,13 +6,6 @@ import { WebSocketModule } from './websocket/websocket.module';
 import { ContentModule } from './content/content.module';
 
 @Module({
-  imports: [
-    ConfigModule,
-    MarkdocModule,
-    FileWatcherModule,
-    WebSocketModule,
-    ContentModule,
-  ],
+  imports: [ConfigModule, MarkdocModule, FileWatcherModule, WebSocketModule, ContentModule],
 })
 export class AppModule {}
-

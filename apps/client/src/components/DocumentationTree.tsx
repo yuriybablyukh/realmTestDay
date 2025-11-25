@@ -25,15 +25,19 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
   const [selectedKeys, setSelectedKeys] = useState<{ [key: string]: boolean }>({});
 
   // Transform FolderNode structure to PrimeReact TreeNode format
-  const transformToTreeNode = (node: FolderNode, parentKey: string = '', index: number = 0): TreeNode => {
+  const transformToTreeNode = (
+    node: FolderNode,
+    parentKey: string = '',
+    index: number = 0
+  ): TreeNode => {
     const key = parentKey ? `${parentKey}-${index}` : `${index}`;
     const isFile = node.type === 'file';
     const isFolder = node.type === 'folder';
-    
+
     // For folders with index files, use the indexPath as the data path
     // For files, use their path
     const dataPath = isFolder && node.indexPath ? node.indexPath : node.path;
-    
+
     const treeNode: TreeNode = {
       key,
       label: node.title || node.name,
@@ -48,9 +52,7 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
 
     // Add children if they exist
     if (node.children && node.children.length > 0) {
-      treeNode.children = node.children.map((child, idx) => 
-        transformToTreeNode(child, key, idx)
-      );
+      treeNode.children = node.children.map((child, idx) => transformToTreeNode(child, key, idx));
     }
 
     return treeNode;
@@ -74,12 +76,12 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
       if (node.data?.path === path || node.data?.originalPath === path) {
         return node.key as string;
       }
-      
+
       // Check if folder's indexPath matches
       if (node.data?.indexPath === path) {
         return node.key as string;
       }
-      
+
       // Recursively check children
       if (node.children) {
         const childKey = findActiveKey(node.children, path);
@@ -117,19 +119,19 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
   useEffect(() => {
     const currentPath = location.pathname.replace('/page/', '');
     console.log('[DocumentationTree] Location changed, current path:', currentPath);
-    
+
     if (currentPath && treeNodes.length > 0) {
       const activeKey = findActiveKey(treeNodes, currentPath);
       console.log('[DocumentationTree] Active key found:', activeKey);
-      
+
       if (activeKey) {
         setSelectedKeys({ [activeKey]: true });
-        
+
         // Auto-expand parent nodes
         const parentKeys = getParentKeys(activeKey);
-        setExpandedKeys(prev => {
+        setExpandedKeys((prev) => {
           const newExpanded = { ...prev };
-          parentKeys.forEach(parentKey => {
+          parentKeys.forEach((parentKey) => {
             newExpanded[parentKey] = true;
           });
           return newExpanded;
@@ -157,13 +159,13 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
 
   const onNodeSelect = (event: any) => {
     console.log('[DocumentationTree] Node selected:', event);
-    
+
     // PrimeReact Tree provides the node in event.node
     const node = event.node as TreeNode;
-    
+
     if (node && node.data?.path) {
       // Encode path segments for URL
-      const pathSegments = node.data.path.split('/').map(seg => encodeURIComponent(seg));
+      const pathSegments = node.data.path.split('/').map((seg:string) => encodeURIComponent(seg));
       const route = `/page/${pathSegments.join('/')}`;
       console.log('[DocumentationTree] Navigating to:', route);
       navigate(route);
@@ -185,7 +187,7 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
   const nodeTemplate = (node: TreeNode) => {
     const isFolder = node.data?.type === 'folder';
     const hasIndex = !!node.data?.indexPath;
-    
+
     return (
       <div className="documentation-tree-node">
         <span className="documentation-tree-label">{node.label}</span>
@@ -216,4 +218,3 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
     />
   );
 }
-

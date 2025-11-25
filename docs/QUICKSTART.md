@@ -5,10 +5,12 @@ Get up and running with the Markdoc Site Generator in minutes!
 ## Prerequisites
 
 Make sure you have installed:
+
 - **Node.js** >= 18.0.0
 - **pnpm** >= 8.0.0
 
 To install pnpm if you don't have it:
+
 ```bash
 npm install -g pnpm
 ```
@@ -18,6 +20,7 @@ npm install -g pnpm
 1. **Clone or navigate to the project directory**
 
 2. **Install dependencies**:
+
    ```bash
    pnpm install
    ```
@@ -37,11 +40,13 @@ pnpm dev
 ### Option 2: Run Separately
 
 Start the backend (NestJS server):
+
 ```bash
 pnpm dev:server
 ```
 
 In another terminal, start the frontend (React + Vite):
+
 ```bash
 pnpm dev:client
 ```
@@ -57,6 +62,7 @@ pnpm dev:server -- --dir ./path/to/your/markdown/files
 ```
 
 Example:
+
 ```bash
 pnpm dev:server -- --dir ./docs
 ```
@@ -81,6 +87,7 @@ If you don't specify a directory, it will use `./testData` as the default.
 ## Access the Application
 
 Once running:
+
 - **Frontend**: Open http://localhost:5173 in your browser
 - **Backend API**: Available at http://localhost:3000
 
@@ -138,4 +145,3 @@ If you see an error about ports being in use:
 - Customize the styling in `apps/client/src/index.css`
 
 Happy documenting! 🚀
-

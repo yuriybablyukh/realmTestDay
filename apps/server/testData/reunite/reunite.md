@@ -17,7 +17,6 @@ The editor includes the following panes that can be minimized:
 - An editor pane where you can edit content using Markdown and Markdoc syntax.
 - A Webview live preview pane where you can view your formatting updates as you add them.
 
-
 The changes you make in the editor are introduced to your published project using a Git-based workflow.
 Git is a version control system for tracking and managing changes that is integrated into Reunite.
 
@@ -35,7 +34,6 @@ A Reunite Git-based workflow includes the following steps:
 - After making updates, commit your changes to save them to your branch.
 - Open a pull request to have your committed changes reviewed by others.
 - When the pull request has been approved, it can be merged to the main project.
-
 
 ### Branches and commits
 
@@ -71,10 +69,9 @@ A Reunite deployment is the result of a successful build of your project.
 In Reunite, you can access the following two types of deployments:
 
 - A **Production deployment** is triggered each time you merge a pull request to the default branch (usually main)
-or commit directly to the default branch.
+  or commit directly to the default branch.
 - A **Preview deployment** is triggered when you make a commit to a development branch and open a pull request (PR). Or if you have a PR opened,
-the preview deployment is triggered when you make another commit to the development branch.
-
+  the preview deployment is triggered when you make another commit to the development branch.
 
 When a deployment is successful, you can view the deployment build by clicking on the **Production** or **Preview** button
 in the top right corner of the page.
@@ -85,6 +82,7 @@ a direct link to the deployment, and a copy link button for the deployment.
 To see more information about deployments, you can visit the **Deployments** page.
 
 Deployments preview
+
 ## Remote content
 
 In the editor, you can add content to your project from external sources like hosted Git repositories, CI/CD platforms, or URLs.

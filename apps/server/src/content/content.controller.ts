@@ -1,11 +1,4 @@
-import {
-  Controller,
-  Get,
-  Param,
-  NotFoundException,
-  HttpCode,
-  HttpStatus,
-} from '@nestjs/common';
+import { Controller, Get, Param, NotFoundException, HttpCode, HttpStatus } from '@nestjs/common';
 import { ContentService } from './content.service';
 
 @Controller('api/content')
@@ -42,14 +35,14 @@ export class ContentController {
   @HttpCode(HttpStatus.OK)
   async getFileContent(@Param('path') path: string) {
     console.log(`[ContentController] Requested file path: ${path}`);
-    
+
     try {
       // Decode URL-encoded path
       const decodedPath = decodeURIComponent(path);
       console.log(`[ContentController] Decoded path: ${decodedPath}`);
-      
+
       const content = await this.contentService.getFileContent(decodedPath);
-      
+
       if (!content) {
         console.warn(`[ContentController] File not found: ${decodedPath}`);
         throw new NotFoundException(`File not found: ${decodedPath}`);
@@ -66,4 +59,3 @@ export class ContentController {
     }
   }
 }
-
