@@ -1,9 +1,6 @@
-/* DocumentationTree styles - ADDED A LIGHT GRAY BORDER */
 .documentation-tree {
   width: 100%;
-  border: 1px solid #d1d5db; /* Light Gray Border */
-  border-radius: 8px; /* Optional: Adds a slight corner radius to the container */
-  padding: 0;
+  padding:1rem 0;
 }
 
 .documentation-tree .p-tree-container {

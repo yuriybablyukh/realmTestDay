@@ -19,12 +19,7 @@
   --spacing-lg: 1.5rem;
   --spacing-xl: 2rem;
 
-  --sidebar-width: 280px;
-
-  --tree-highlight-bg: #4b5563;
-  --tree-hover-bg: #e5e7eb;
-  --tree-border-light: #d1d5db;
-  --tree-text-on-dark: white;
+  --sidebar-width: 300px;
 }
 
 * {

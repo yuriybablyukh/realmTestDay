@@ -193,7 +193,6 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
         <span className="documentation-tree-label">{node.label}</span>
         {isFolder && hasIndex && (
           <span className="documentation-tree-index-indicator" title="Click to open index file">
-            <i className="pi pi-file" />
           </span>
         )}
       </div>

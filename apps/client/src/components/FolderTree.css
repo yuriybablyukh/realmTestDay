@@ -98,7 +98,7 @@
 }
 
 .folder-tree-link.active {
-  background-color: var(--color-link);
+  background-color:var(--color-border);
   color: white;
 }
 
@@ -109,7 +109,7 @@
 
 .folder-tree-children {
   margin-left: 4px;
-  /* border-left: 1px solid var(--color-border); */
+  border-left: 1px solid var(--color-border);
   padding-left: 8px;
 }
 

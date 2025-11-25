@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import MarkdownRenderer from '../components/MarkdownRenderer';
 
 interface ParsedMarkdown {
@@ -57,7 +57,12 @@ export default function MarkdownPage() {
       setError(null);
 
       // Encode the path properly for URL - split by '/' and encode each segment
-      const encodedPath = filePath
+
+      const updatedPath = filePath.endsWith('.md') 
+        ? filePath 
+        : `${filePath}.md`;
+
+      const encodedPath = updatedPath
         .split('/')
         .map((segment) => encodeURIComponent(segment))
         .join('/');
