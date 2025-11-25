@@ -129,7 +129,7 @@ describe('ContentService', () => {
       expect(result).toHaveLength(0);
     });
 
-    it('should identify index.md as indexPath in folder', async () => {
+    it('should identify index.md as indexPath in folder and assign a proper name', async () => {
       (fs.stat as jest.Mock).mockResolvedValue({
         isDirectory: () => true,
         isFile: () => true,
@@ -149,7 +149,7 @@ describe('ContentService', () => {
 
       const result = await service.getFolderStructure();
 
-      expect(result[0].name).toBe('docs');
+      expect(result[0].name).toBe('Index');
       expect(result[0].indexPath).toContain('index.md');
     });
   });
