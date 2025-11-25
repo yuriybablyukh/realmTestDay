@@ -19,11 +19,9 @@ export default function MarkdownPage() {
   // Extract path from URL - /page/index.md -> index.md
   const getPathFromLocation = (): string | null => {
     const pathname = location.pathname;
-    console.log('[MarkdownPage] Full pathname:', pathname);
 
     if (pathname.startsWith('/page/')) {
       const path = pathname.substring('/page/'.length);
-      console.log('[MarkdownPage] Extracted path:', path);
       return path || null;
     }
 
@@ -32,23 +30,13 @@ export default function MarkdownPage() {
 
   const filePath = getPathFromLocation();
 
-  // Debug logging
   useEffect(() => {
-    console.log('[MarkdownPage] Component mounted/updated');
-    console.log('[MarkdownPage] Location:', location);
-    console.log('[MarkdownPage] File path:', filePath);
-    console.log('[MarkdownPage] Current URL:', window.location.href);
-  }, [location, filePath]);
-
-  useEffect(() => {
-    console.log('[MarkdownPage] useEffect triggered, filePath:', filePath);
     if (filePath) {
       console.log('[MarkdownPage] Calling loadMarkdown with path:', filePath);
       loadMarkdown(filePath);
     } else {
-      console.warn('[MarkdownPage] No file path found in URL!');
+      console.log('[MarkdownPage] useEffect triggered, filePath:', filePath);
       setLoading(false);
-      setError('No file path specified in URL');
     }
   }, [filePath]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -65,7 +53,6 @@ export default function MarkdownPage() {
         .split('/')
         .map((segment) => encodeURIComponent(segment))
         .join('/');
-      console.log(`[MarkdownPage] Loading file: ${filePath} (encoded: ${encodedPath})`);
 
       const response = await fetch(`/api/content/file/${encodedPath}`);
 

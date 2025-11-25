@@ -118,11 +118,9 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
   // Update selected key when location changes
   useEffect(() => {
     const currentPath = location.pathname.replace('/page/', '');
-    console.log('[DocumentationTree] Location changed, current path:', currentPath);
 
     if (currentPath && treeNodes.length > 0) {
       const activeKey = findActiveKey(treeNodes, currentPath);
-      console.log('[DocumentationTree] Active key found:', activeKey);
 
       if (activeKey) {
         setSelectedKeys({ [activeKey]: true });
@@ -158,16 +156,17 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
   }, [treeNodes]);
 
   const onNodeSelect = (event: any) => {
-    console.log('[DocumentationTree] Node selected:', event);
-
     // PrimeReact Tree provides the node in event.node
     const node = event.node as TreeNode;
 
     if (node && node.data?.path) {
+      if(node.data?.type==="folder" && !node.data?.indexPath)
+      {
+        return;
+      }
       // Encode path segments for URL
       const pathSegments = node.data.path.split('/').map((seg: string) => encodeURIComponent(seg));
       const route = `/page/${pathSegments.join('/')}`;
-      console.log('[DocumentationTree] Navigating to:', route);
       navigate(route);
     }
   };

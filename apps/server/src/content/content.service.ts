@@ -156,12 +156,17 @@ export class ContentService {
         (child.name.toLowerCase() === 'index.md' || child.name.toLowerCase() === 'readme.md')
     );
 
+    //exclude the index file from children
+    const filteredChildren = indexFile 
+      ? children.filter((child) => child !== indexFile) 
+      : children;
+
     return {
       type: 'folder',
-      name: entry.name,
+      name: indexFile && indexFile.title ? indexFile.title : entry.name,
       path: relativePath,
       indexPath: indexFile ? indexFile.path : undefined,
-      children,
+      children: filteredChildren,
     };
   }
 
