@@ -37,7 +37,7 @@ export default function MarkdownRenderer({ content }: MarkdownRendererProps) {
   return (
     <article className="markdown-content">
       <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeHighlight]}>
-        {processedContent?.toString()}
+        {processedContent}
       </ReactMarkdown>
     </article>
   );

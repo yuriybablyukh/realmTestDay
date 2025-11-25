@@ -98,7 +98,6 @@
 }
 
 .folder-tree-link.active {
-  background-color: var(--color-border);
   color: white;
 }
 

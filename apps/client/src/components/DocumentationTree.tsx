@@ -185,18 +185,11 @@ export default function DocumentationTree({ folderStructure }: DocumentationTree
 
   // Custom node template to show index indicator
   const nodeTemplate = (node: TreeNode) => {
-    const isFolder = node.data?.type === 'folder';
-    const hasIndex = !!node.data?.indexPath;
+
 
     return (
       <div className="documentation-tree-node">
         <span className="documentation-tree-label">{node.label}</span>
-        {isFolder && hasIndex && (
-          <span
-            className="documentation-tree-index-indicator"
-            title="Click to open index file"
-          ></span>
-        )}
       </div>
     );
   };

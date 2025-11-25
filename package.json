@@ -10,7 +10,7 @@
     "build": "pnpm --filter ./apps/server build && pnpm --filter ./apps/client build",
     "start": "pnpm --filter ./apps/server start:prod",
     "format": "prettier . --write",
-    "test":"pnpm --parallel --filter \"./apps/**/\" test"
+    "test": "pnpm --parallel --filter \"./apps/**/\" test"
   },
   "workspaces": [
     "apps/*"
